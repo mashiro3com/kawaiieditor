@@ -1,0 +1,24 @@
+■ Introduction
+These Terms of Use set out the conditions for using the text editor "kawaiicodeeditor" (the "Software") provided by mashiro3 (the "Author"). By installing the Software, you agree to these terms.
+
+■ Use of the Software
+The Software is for editing text and source code.
+The copyright and other rights in the files you edit belong to their respective owners. Use only files that you have obtained and are allowed to use lawfully.
+Except where permitted by law, you may not redistribute or sell all or part of the Software without the Author's permission.
+
+■ Personal information and data
+The Software does not send your usage data or personal information to the Author or to any external server.
+However, the Software connects to other parties when you do the following:
+- If you turn on "Discord activity" in the settings, the name of the open file and folder is shown on Discord (off by default).
+- If you use "AI Chat", the question you type is passed to the Claude Code / Gemini / Codex command on your PC and sent to the respective service. Their handling is governed by each service's own terms. Depending on the chat settings, those commands may modify files or run commands.
+- If you install a language package (language server), it is downloaded from the distributor's site.
+Settings, sessions and other data are stored on your PC in %APPDATA%\kawaiicodeeditor and %LOCALAPPDATA%\kawaiicodeeditor. When you uninstall, you can choose whether to delete them.
+
+■ No warranty and disclaimer
+The Software is provided "as is". The Author does not guarantee that it works correctly, is fit for a particular purpose, or is free of defects. To the extent permitted by law, the Author is not liable for any damage (including loss or corruption of files) caused by using, or being unable to use, the Software. Please keep backups of important files.
+
+■ Third-party software
+The Software includes open-source software such as GPUI, tree-sitter, ropey and alacritty_terminal, and the fonts LINE Seed JP / KR / TW, Noto Sans SC and Plemol JP (SIL Open Font License 1.1). These are subject to their own licenses. The full text of the font licenses is in the assets\fonts folder of the install location.
+
+■ Changes and contact
+These terms may be changed as needed. For inquiries, please visit https://mashiro3.com.

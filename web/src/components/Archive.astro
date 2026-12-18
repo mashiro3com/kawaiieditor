@@ -1,0 +1,80 @@
+---
+import "@fontsource-variable/noto-sans-sc";
+import "@fontsource-variable/noto-sans-kr";
+import "@fontsource-variable/noto-sans-tc";
+import "../styles/site.css";
+import { copy, LANGS, NATIVE, pathFor, archivePathFor, htmlLang, type Lang } from "../i18n";
+import { RELEASES } from "../config";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const a = t.archive;
+const homeHref = pathFor(lang);
+const site = Astro.site ?? new URL("https://kawaiicodeeditor.mashiro3.com");
+---
+
+<!doctype html>
+<html lang={htmlLang(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{a.title} | kawaiicodeeditor</title>
+    <meta name="description" content={a.lead} />
+    <meta name="theme-color" content="#120f1a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    {LANGS.map((l) => <link rel="alternate" hreflang={htmlLang(l)} href={archivePathFor(l)} />)}
+    <link rel="alternate" hreflang="x-default" href="/archive/" />
+    <link rel="canonical" href={new URL(archivePathFor(lang), site).href} />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav__bar">
+        <a class="nav__brand" href={homeHref} aria-label="kawaiicodeeditor">
+          <img src="/icon.png" alt="" width="30" height="30" />
+          <span>kawaiicodeeditor</span>
+        </a>
+        <div class="nav__end">
+          <details class="lang">
+            <summary aria-label={t.nav.language}>
+              <span>{NATIVE[lang]}</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.25 6 8l4-3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </summary>
+            <ul class="lang__list">
+              {LANGS.map((l) => (
+                <li><a href={archivePathFor(l)} hreflang={htmlLang(l)} lang={htmlLang(l)} aria-current={l === lang ? "page" : undefined}>{NATIVE[l]}</a></li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="archive wrap" aria-labelledby="archive-title">
+        <a class="archive__back" href={homeHref}>← {a.back}</a>
+        <h1 id="archive-title">{a.title}</h1>
+        <p class="lead">{a.lead}</p>
+        <ol class="releases">
+          {RELEASES.map((r, i) => (
+            <li class="release">
+              <div class="release__head">
+                <h2 class="release__v">{r.version}</h2>
+                {i === 0 && <span class="release__tag">{a.latest}</span>}
+                <p class="release__size">{a.size}: {r.size}</p>
+              </div>
+              <div>
+                <h3>{a.changes}</h3>
+                <ul>{(a.notes[r.version] ?? []).map((n) => <li>{n}</li>)}</ul>
+              </div>
+              <a class="btn btn--primary btn--sm" style="justify-self:start" href={r.url}>{a.download}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </main>
+    <footer class="footer wrap"><p>{t.footer.text}</p></footer>
+  </body>
+</html>

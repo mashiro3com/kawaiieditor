@@ -1,0 +1,12 @@
+---
+import Landing from "../../components/Landing.astro";
+import { LANGS, type Lang } from "../../i18n";
+
+// 日本語は / 、ほかの言語は /<コード>/ (en zh ko de fr it es)
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== "ja").map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<Landing lang={lang} />

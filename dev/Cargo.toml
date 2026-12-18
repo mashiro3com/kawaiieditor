@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/app", "crates/text", "crates/syntax", "crates/lsp", "crates/core", "crates/term"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+
+[workspace.dependencies]
+tracing = "0.1"
+ke-text = { path = "crates/text" }
+ke-syntax = { path = "crates/syntax" }
+ke-lsp = { path = "crates/lsp" }
+ke-core = { path = "crates/core" }
+ke-term = { path = "crates/term" }
+
+[profile.dev.package."*"]
+opt-level = 1
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+opt-level = 3

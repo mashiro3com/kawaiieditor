@@ -1,0 +1,155 @@
+---
+import { Picture } from "astro:assets";
+import "@fontsource-variable/noto-sans-sc";
+import "@fontsource-variable/noto-sans-kr";
+import "@fontsource-variable/noto-sans-tc";
+import "../styles/site.css";
+import { copy, LANGS, NATIVE, pathFor, archivePathFor, htmlLang, type Lang } from "../i18n";
+import { DOWNLOAD_URL, VERSION } from "../config";
+import hero from "../assets/shots/hero.png";
+import split from "../assets/shots/split.png";
+import terminal from "../assets/shots/terminal-crop.png";
+import chat from "../assets/shots/chat-crop.png";
+import explorer from "../assets/shots/context-crop.png";
+import theme from "../assets/shots/light-crop.png";
+import language from "../assets/shots/korean-crop.png";
+import mascot from "../assets/mascot.png";
+import bigChar from "../assets/hero-character.png";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const shots: Record<string, ImageMetadata> = { split, terminal, chat, explorer, theme, language };
+const homeHref = pathFor(lang);
+const site = Astro.site ?? new URL("https://kawaiicodeeditor.mashiro3.com");
+---
+
+<!doctype html>
+<html lang={htmlLang(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#120f1a" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL("/og.png", site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    {LANGS.map((l) => <link rel="alternate" hreflang={htmlLang(l)} href={pathFor(l)} />)}
+    <link rel="alternate" hreflang="x-default" href="/" />
+    <link rel="canonical" href={new URL(homeHref, site).href} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <header class="nav">
+      <div class="nav__bar">
+        <a class="nav__brand" href={homeHref} aria-label="kawaiicodeeditor">
+          <img src="/icon.png" alt="" width="30" height="30" />
+          <span>kawaiicodeeditor</span>
+        </a>
+        <nav class="nav__links" aria-label={t.nav.onPage}>
+          <a href="#features">{t.nav.features}</a>
+          <a href="#spec">{t.nav.spec}</a>
+        </nav>
+        <div class="nav__end">
+          <details class="lang">
+            <summary aria-label={t.nav.language}>
+              <span>{NATIVE[lang]}</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.25 6 8l4-3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </summary>
+            <ul class="lang__list">
+              {LANGS.map((l) => (
+                <li><a href={pathFor(l)} hreflang={htmlLang(l)} lang={htmlLang(l)} aria-current={l === lang ? "page" : undefined}>{NATIVE[l]}</a></li>
+              ))}
+            </ul>
+          </details>
+          <a class="btn btn--primary btn--sm" href={DOWNLOAD_URL}>{t.close.button}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero__top">
+          <div class="hero__text">
+            <p class="prompt" aria-hidden="true"><span class="path">~/kawaiicodeeditor</span><span class="sign">$</span><span class="cmd">install</span><span class="cursor"></span></p>
+            <span class="badge">{t.hero.badge}</span>
+            <h1 id="hero-title">{t.hero.title.split("|").map((w, i) => <Fragment>{i > 0 && " "}<span class="phrase">{w}</span></Fragment>)}</h1>
+            <p class="lead">{t.hero.lead}</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href={DOWNLOAD_URL}>{t.close.button}</a>
+              <a class="btn btn--ghost" href="#features">{t.hero.secondary}</a>
+            </div>
+            <p class="hero__platform">{t.hero.platform}</p>
+          </div>
+          <div class="hero__bigchar">
+            <Picture src={bigChar} alt="" formats={["avif", "webp"]} widths={[480, 720, 960, 1254]} sizes="(min-width: 62rem) 780px, 70vw" loading="eager" fetchpriority="high" width={bigChar.width} height={bigChar.height} />
+          </div>
+        </div>
+        <div class="window">
+          <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span>kawaiicodeeditor</span></div>
+          <Picture src={hero} alt={t.hero.shotAlt} formats={["avif", "webp"]} widths={[800, 1100, 1424]} sizes="(min-width: 1100px) 1060px, 92vw" loading="eager" fetchpriority="high" width={hero.width} height={hero.height} />
+        </div>
+      </section>
+
+      <section class="section wrap" id="features" aria-labelledby="features-title">
+        <div class="section__head">
+          <h2 id="features-title">{t.features.title}</h2>
+          <p>{t.features.lead}</p>
+        </div>
+        <div class="bento">
+          {t.features.items.map((f, i) => (
+            <article class="card">
+              <div class="card__img">
+                <Picture class={`shot--${f.id}`} src={shots[f.id]} alt={f.alt} formats={["avif", "webp"]} widths={[640, 960, 1280]} sizes={i === 0 ? "(min-width: 62rem) 780px, 92vw" : "(min-width: 62rem) 380px, 92vw"} loading="lazy" width={shots[f.id].width} height={shots[f.id].height} />
+              </div>
+              <div class="card__body">
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <ul class="chips" style="list-style:none;padding:0">
+          {t.features.small.map(([k, v]) => (
+            <li class="chip"><b>{k}</b><span>{v}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="section wrap" id="spec" aria-labelledby="spec-title">
+        <div class="section__head">
+          <h2 id="spec-title">{t.spec.title}</h2>
+          <p>{t.spec.lead}</p>
+        </div>
+        <div class="spec">
+          <div class="spec__bar" aria-hidden="true"><i></i><i></i><i></i><span>kawaiicodeeditor --about</span></div>
+          <dl>
+            {t.spec.rows.map(([k, v]) => (
+              <div class="row"><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section class="close wrap" id="download" aria-labelledby="close-title">
+        <div class="close__card">
+          <Picture class="close__char" src={mascot} alt={t.footer.mascotAlt} formats={["avif", "webp"]} widths={[200, 400]} sizes="170px" loading="lazy" width={mascot.width} height={mascot.height} />
+          <h2 id="close-title">{t.close.title}</h2>
+          <p class="lead">{t.close.lead}</p>
+          <a class="btn" href={DOWNLOAD_URL}>{t.close.button}</a>
+          <p class="close__meta">{t.close.version}: <span>{VERSION}</span> · <a href={archivePathFor(lang)}>{t.archive.link}</a></p>
+          <p class="close__note">{t.close.smartscreen}</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap"><p>{t.footer.text}</p></footer>
+  </body>
+</html>

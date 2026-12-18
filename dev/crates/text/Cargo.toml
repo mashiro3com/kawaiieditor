@@ -1,0 +1,11 @@
+[package]
+name = "ke-text"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ropey = "1"
+unicode-width = "0.2"
+regex = "1"
+encoding_rs = "0.8"
+chardetng = "0.1"

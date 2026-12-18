@@ -1,0 +1,12 @@
+---
+import Archive from "../../components/Archive.astro";
+import { LANGS, type Lang } from "../../i18n";
+
+// 日本語は /archive/ 、ほかの言語は /<コード>/archive/
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== "ja").map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<Archive lang={lang} />
